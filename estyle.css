@@ -1,0 +1,70 @@
+/* ===== DISTORSIÓN GRAVITACIONAL AL PASAR EL CURSOR ===== */
+@keyframes distorsion-espacial {
+    0% {
+        transform: perspective(700px) skewX(-3deg) skewY(1.5deg) scale(1.02);
+    }
+    50% {
+        transform: perspective(700px) skewX(3deg) skewY(-1.5deg) scale(1.03);
+    }
+    100% {
+        transform: perspective(700px) skewX(-2deg) skewY(1deg) scale(1.02);
+    }
+}
+
+@keyframes tirón-boton {
+    0% {
+        transform: skewX(0deg) scale(1);
+    }
+    40% {
+        transform: skewX(-14deg) rotate(-2deg) scale(1.1);
+    }
+    75% {
+        transform: skewX(10deg) rotate(2deg) scale(1.07);
+    }
+    100% {
+        transform: skewX(-6deg) rotate(-1deg) scale(1.06);
+    }
+}
+
+section,
+aside .caja {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+section:hover,
+aside .caja:hover {
+    animation: distorsion-espacial 0.9s ease-in-out infinite alternate;
+    border-color: #ffb347;
+    box-shadow:
+        -6px 0 18px rgba(255, 110, 40, 0.45),
+        6px 0 18px rgba(143, 211, 255, 0.45),
+        0 12px 28px rgba(0, 0, 0, 0.75);
+}
+
+nav a,
+.btn-accion {
+    transition: transform 0.25s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+                background-color 0.25s ease,
+                color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+nav a:hover,
+.btn-accion:hover {
+    animation: tirón-boton 0.45s ease forwards;
+    box-shadow:
+        -4px 0 12px rgba(255, 110, 40, 0.7),
+        4px 0 12px rgba(143, 211, 255, 0.7);
+}
+
+/* En Modo Inclusivo evitamos distorsiones para facilitar la lectura */
+body.modo-inclusivo section:hover,
+body.modo-inclusivo aside .caja:hover,
+body.modo-inclusivo nav a:hover,
+body.modo-inclusivo .btn-accion:hover {
+    animation: none !important;
+    transform: none !important;
+    box-shadow: 0 0 0 2px #ffe600 !important;
+}
