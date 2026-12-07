@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos - Receta de Canelones</title>
+    <link rel="stylesheet" href="estilo.css">
+
+    <!-- Estilos propios de la página de contactos -->
+    <style>
+        .redes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .redes a {
+            display: inline-block;
+            padding: 15px;
+            border-radius: 12px;
+            background: #ffffff;
+            transition: transform 0.2s;
+        }
+        .redes a:hover,
+        .redes a:focus {
+            transform: scale(1.1);
+        }
+        .redes img {
+            width: 80px;
+            height: 80px;
+            display: block;
+        }
+
+        /* Animación de saludo: el logo se mueve como saludando */
+        @keyframes saludar {
+            0%   { transform: rotate(0deg); }
+            20%  { transform: rotate(18deg); }
+            40%  { transform: rotate(-14deg); }
+            60%  { transform: rotate(18deg); }
+            80%  { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .redes a:hover img,
+        .redes a:focus img {
+            animation: saludar 0.8s ease-in-out;
+        }
+
+        /* Cartel con el mensaje de saludo */
+        .saludo {
+            max-width: 380px;
+            margin: 25px auto 0;
+            padding: 12px 18px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #222222;
+            min-height: 1.4em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Contactos</h1>
+        <nav aria-label="Navegación principal">
+            <!-- Consigna 4: enlace a index.html -->
+            <a href="index.html">Volver a la receta</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="redes-sociales">
+            <h2>Seguinos en nuestras redes</h2>
+            <p>Pasá el mouse por encima de cada ícono y vas a ver cómo te saluda. Hacé clic para visitar la red.</p>
+
+            <!-- Consigna 5: 3 imágenes de redes sociales con sus enlaces -->
+            <div class="redes">
+                <a class="red" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" title="Facebook" data-saludo="¡Hola! Soy Facebook 👋 ¡Bienvenido/a!">
+                    <img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Logo de Facebook">
+                </a>
+                <a class="red" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram" data-saludo="¡Hola! Soy Instagram 👋 ¡Qué bueno verte!">
+                    <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Logo de Instagram">
+                </a>
+                <a class="red" href="https://x.com/" target="_blank" rel="noopener noreferrer" title="X (Twitter)" data-saludo="¡Hola! Soy X 👋 ¡Gracias por pasar!">
+                    <img src="https://cdn.simpleicons.org/x/000000" alt="Logo de X (Twitter)">
+                </a>
+            </div>
+
+            <!-- Acá aparece el saludo de cada logo -->
+            <p id="saludo" class="saludo" aria-live="polite">Pasá el mouse por un logo 👆</p>
+        </section>
+    </main>
+
+    <footer>
+        <span>Receta de Canelones - Proyecto Web</span>
+        <a href="index.html">Volver al inicio</a>
+    </footer>
+
+    <script>
+        // Saludo de los logos al pasar el mouse por encima
+        var cartel = document.getElementById("saludo");
+        var textoInicial = cartel.textContent;
+        var redes = document.querySelectorAll(".red");
+
+        redes.forEach(function (red) {
+            // Al pasar el mouse (o al enfocar con el teclado) muestra el saludo
+            red.addEventListener("mouseenter", function () {
+                cartel.textContent = red.dataset.saludo;
+            });
+            red.addEventListener("focus", function () {
+                cartel.textContent = red.dataset.saludo;
+            });
+
+            // Al salir vuelve al texto inicial
+            red.addEventListener("mouseleave", function () {
+                cartel.textContent = textoInicial;
+            });
+            red.addEventListener("blur", function () {
+                cartel.textContent = textoInicial;
+            });
+        });
+    </script>
+</body>
+</html>

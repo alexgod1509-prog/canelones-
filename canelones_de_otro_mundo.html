@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receta de Canelones - Espacio</title>
+    <link rel="stylesheet" href="estilo.css">
+
+    <!-- Estilos de los elementos nuevos (navegador de recetas similares) -->
+    <style>
+        .nav-recetas {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .nav-recetas .titulo-nav {
+            font-weight: bold;
+        }
+        .nav-recetas a {
+            padding: 6px 12px;
+            border: 1px solid currentColor;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .nav-recetas a:hover,
+        .nav-recetas a:focus {
+            text-decoration: underline;
+        }
+    </style>
+
+    <!-- Alert de bienvenida antes de cargar la página -->
+    <script>
+        alert("¡Bienvenido/a a la receta galáctica de Canelones! 🍝🌌");
+    </script>
+</head>
+<body>
+    <canvas id="agujero"></canvas>
+
+    <header>
+        <h1>Receta de Canelones</h1>
+        <nav aria-label="Navegación principal">
+            <a href="#ingredientes">Ingredientes</a>
+            <a href="#paso-a-paso">Paso a paso</a>
+            <a href="#multimedia">Video y Mapa</a>
+            <a href="contactos.html">Contactos</a>
+            <button type="button" class="btn-accion" onclick="toggleModoInclusivo()">Modo Inclusivo</button>
+        </nav>
+
+        <!-- Consigna 1: navegador con 4 enlaces a recetas similares (se abren en pestaña nueva) -->
+        <nav class="nav-recetas" aria-label="Recetas similares">
+            <span class="titulo-nav">Recetas similares:</span>
+            <a href="https://www.lmneuquen.com/el-comedor/los-canelones-dona-petrona-la-receta-este-clasico-las-pastas-lucirse-los-domingos-n1238649" target="_blank" rel="noopener noreferrer">Canelones de Doña Petrona</a>
+            <a href="https://www.airedesantafe.com.ar/canelones-caseros-deliciosos-riquisimos-n157663" target="_blank" rel="noopener noreferrer">Canelones caseros</a>
+            <a href="https://www.hola.com/cocina/recetas/20251009860213/recetas-de-canelones-faciles/" target="_blank" rel="noopener noreferrer">10 recetas de canelones</a>
+            <a href="https://cookpad.com/cu/recetas/25419785" target="_blank" rel="noopener noreferrer">Ravioles de carne o verdura</a>
+        </nav>
+    </header>
+
+    <main class="maquetado">
+        <div class="columna-principal">
+            <section id="ingredientes">
+                <h2>Ingredientes</h2>
+                <ul>
+                    <li>12 tapas para canelones o discos de empanada/panqueques</li>
+                    <li>500 g de espinaca fresca</li>
+                    <li>400 g de ricota</li>
+                    <li>1 cebolla picada</li>
+                    <li>1 cucharada de aceite</li>
+                    <li>1 huevo</li>
+                    <li>60 g de queso rallado</li>
+                    <li>1 pizca de nuez moscada</li>
+                    <li>1 pizca de sal</li>
+                    <li>1/3 de cucharadita de pimienta</li>
+                    <li>40 g de manteca</li>
+                    <li>40 g de harina</li>
+                    <li>500 ml de leche</li>
+                    <li>500 ml de puré de tomate</li>
+                    <li>150 g de mozzarella en fetas o rallada</li>
+                </ul>
+            </section>
+
+            <section id="paso-a-paso">
+                <h2>Paso a paso</h2>
+                <ol>
+                    <li><strong>Cocinar la espinaca:</strong> Lavá bien los 500 g de espinaca fresca, hervila 2 minutos en agua con sal, escurrila, enfriá y exprimila bien para quitar el exceso de agua. Luego picala fino.</li>
+                    <li><strong>Sofreír la cebolla:</strong> En una sartén con 1 cucharada de aceite, rehogá la cebolla picada hasta que esté transparente. Sumá la espinaca picada y cociná 2 minutos más.</li>
+                    <li><strong>Armar el relleno:</strong> En un bol, mezclá la espinaca con la cebolla, los 400 g de ricota, el huevo, los 60 g de queso rallado, 1 pizca de nuez moscada, 1 pizca de sal y 1/3 de cucharadita de pimienta. Probá y ajustá el sabor.</li>
+                    <li><strong>Hacer la salsa blanca:</strong> Derretí los 40 g de manteca, agregá los 40 g de harina y cociná 1 minuto revolviendo. Incorporá de a poco los 500 ml de leche caliente sin dejar de batir hasta que espese, y salpimentá.</li>
+                    <li><strong>Rellenar y enrollar:</strong> Si usás tapas secas, hidratálas según el paquete. Colocá una porción generosa de relleno en cada una y enrollá.</li>
+                    <li><strong>Armar la fuente:</strong> Cubrí la base de una fuente con un poco de puré de tomate, acomodá los canelones, cubrilos con la salsa blanca y el resto del puré de tomate, y terminá con los 150 g de mozzarella.</li>
+                    <li><strong>Gratinar:</strong> Llevá al horno a 200 °C hasta que el queso esté derretido y dorado. Dejá reposar 5 minutos antes de servir.</li>
+                </ol>
+                <h3>Consejo extra</h3>
+                <p>Si preferís canelones de carne, reemplazá la espinaca y la ricota por 400 g de carne picada cocida con cebolla, jamón y queso. Podés congelarlos armados, sin hornear, hasta 2 meses.</p>
+            </section>
+        </div>
+
+        <aside id="multimedia" class="barra-lateral">
+            <div class="caja">
+                <h3>Foto de referencia</h3>
+                <img class="img-receta" src="https://media.lmneuquen.com/p/ab9b5dc8fd4aa3baca195f281a1c5212/adjuntos/195/imagenes/008/264/0008264365/770x0/smart/canelones-pastas-1200.jpg" alt="Canelones gratinados al horno">
+            </div>
+
+            <div class="caja">
+                <h3>Video del paso a paso</h3>
+                <iframe class="video-frame" src="https://www.youtube.com/embed/JF9eOcNT5Ak?si=ekE4IF2hm4lTRZRQ" title="Video receta de canelones" allowfullscreen></iframe>
+            </div>
+
+            <div class="caja">
+                <h3>Origen en Italia</h3>
+                <iframe class="mapa-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12370522.180370554!2d2.115453087046358!3d40.80276302846768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12d4fe82448dd203%3A0xe22cf55c24635e6f!2sItaly!5e0!3m2!1sen!2sar!4v1794269544170!5m2!1sen!2sar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <span>Receta de Canelones - Proyecto Web</span>
+        <!-- Consigna 3: enlace a contactos.html -->
+        <a href="contactos.html">Ir a Contactos</a>
+        <button type="button" class="btn-accion" onclick="mostrarDatosCreador()">Datos del Creador</button>
+    </footer>
+
+    <script>
+        function toggleModoInclusivo() {
+            document.body.classList.toggle("modo-inclusivo");
+        }
+
+        function mostrarDatosCreador() {
+            alert(
+                "Creador: Amigo de Richard Medina\n" +
+                "Ubicación: Buenos Aires\n" +
+                "Proyecto: Receta de Canelones - TP JavaScript (Potrero Digital)"
+            );
+        }
+    </script>
+
+    <script>
+    // ===== AGUJERO NEGRO TIPO GARGANTUA (shader WebGL) =====
+    (function () {
+        var canvas = document.getElementById("agujero");
+        var gl = canvas.getContext("webgl");
+        if (!gl) { return; }
+
+        var vsSrc =
+            "attribute vec2 pos;" +
+            "void main(){ gl_Position = vec4(pos, 0.0, 1.0); }";
+
+        var fsSrc = `
+        precision highp float;
+        uniform vec2 res;
+        uniform float time;
+
+        float hash(vec3 p){
+            p = fract(p * 0.3183099 + 0.1);
+            p *= 17.0;
+            return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+        }
+        float noise(vec3 x){
+            vec3 i = floor(x);
+            vec3 f = fract(x);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(
+                mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x),
+                    mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+                mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+                    mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y),
+                f.z);
+        }
+        float fbm(vec3 p){
+            float f = 0.0;
+            float a = 0.5;
+            for (int i = 0; i < 4; i++){
+                f += a * noise(p);
+                p *= 2.03;
+                a *= 0.5;
+            }
+            return f;
+        }
+
+        vec3 stars(vec3 d){
+            vec3 col = vec3(0.0);
+            for (int k = 0; k < 2; k++){
+                float sc = (k == 0) ? 70.0 : 140.0;
+                vec3 p = d * sc;
+                vec3 id = floor(p);
+                vec3 f = fract(p) - 0.5;
+                float h = hash(id + float(k) * 7.3);
+                float m = step(0.975, h);
+                float b = m * smoothstep(0.32, 0.0, length(f)) * (0.4 + 1.6 * hash(id + 3.1));
+                vec3 tint = mix(vec3(0.7, 0.8, 1.0), vec3(1.0, 0.85, 0.7), hash(id + 9.7));
+                col += b * tint;
+            }
+            return col;
+        }
+
+        void main(){
+            float s = min(res.y, res.x * 0.75);
+            vec2 uv = (gl_FragCoord.xy - 0.5 * res) / s;
+
+            float ang = 0.35 * sin(time * 0.07);
+            float el  = 0.13 + 0.03 * sin(time * 0.11);
+            vec3 ro = 15.0 * vec3(sin(ang) * cos(el), sin(el), -cos(ang) * cos(el));
+            vec3 fw = normalize(-ro);
+            vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
+            vec3 up = cross(fw, rt);
+
+            vec3 p = ro;
+            vec3 v = normalize(fw + (uv.x * rt + uv.y * up) * 1.0);
+            vec3 L = cross(p, v);
+            float h2 = dot(L, L);
+
+            vec3 col = vec3(0.0);
+            float T = 1.0;
+            bool escaped = false;
+
+            for (int i = 0; i < 220; i++){
+                float r = length(p);
+                if (r < 1.0) { break; }
+                if (r > 30.0 && dot(p, v) > 0.0) { escaped = true; break; }
+
+                float dt = clamp(0.05 * r, 0.04, 0.8);
+                vec3 po = p;
+                v = normalize(v - 1.5 * h2 * p / (r * r * r * r * r) * dt);
+                p += v * dt;
+
+                if (po.y * p.y < 0.0){
+                    float k = po.y / (po.y - p.y);
+                    vec3 hp = mix(po, p, k);
+                    float rr = length(hp.xz);
+                    if (rr > 2.6 && rr < 9.5){
+                        float a = atan(hp.z, hp.x);
+                        float om = 1.4 * pow(rr / 3.0, -1.5);
+                        float a2 = a - time * om;
+                        vec2 q = rr * vec2(cos(a2), sin(a2));
+                        float n = fbm(vec3(q * 1.4, rr * 0.8));
+                        float bands = 0.5 + 0.5 * sin(rr * 9.0 + n * 5.0);
+                        float dens = clamp(0.35 + 1.1 * n + 0.35 * (bands - 0.5), 0.0, 1.0);
+                        dens *= smoothstep(2.6, 3.1, rr) * (1.0 - smoothstep(6.5, 9.5, rr));
+
+                        float e = 3.0 * pow(2.8 / rr, 2.2);
+                        vec3 c = mix(vec3(1.0, 0.40, 0.08), vec3(1.0, 0.92, 0.75),
+                                     1.0 - smoothstep(2.8, 7.0, rr));
+
+                        vec3 vd = normalize(vec3(-hp.z, 0.0, hp.x));
+                        float beta = sqrt(0.5 / rr);
+                        float cs = dot(vd, -v);
+                        float D = sqrt(1.0 - beta * beta) / (1.0 - beta * cs);
+                        float I = pow(D, 2.5);
+
+                        float alpha = clamp(dens * 0.9, 0.0, 1.0);
+                        col += T * alpha * c * e * I;
+                        T *= (1.0 - alpha);
+                    }
+                }
+            }
+
+            if (escaped){
+                float cr = cos(time * 0.02);
+                float sr = sin(time * 0.02);
+                vec3 d = vec3(cr * v.x - sr * v.z, v.y, sr * v.x + cr * v.z);
+                vec3 nebula = vec3(0.020, 0.028, 0.060) * fbm(d * 3.0);
+                col += T * (stars(d) + nebula);
+            }
+
+            col = 1.0 - exp(-col * 1.25);
+            col = pow(col, vec3(0.92));
+            gl_FragColor = vec4(col, 1.0);
+        }`;
+
+        function compilar(tipo, src) {
+            var sh = gl.createShader(tipo);
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            return sh;
+        }
+        var prog = gl.createProgram();
+        gl.attachShader(prog, compilar(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(prog, compilar(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { return; }
+        gl.useProgram(prog);
+
+        var buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        var loc = gl.getAttribLocation(prog, "pos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        var uRes = gl.getUniformLocation(prog, "res");
+        var uTime = gl.getUniformLocation(prog, "time");
+
+        function ajustar() {
+            var w = Math.min(Math.floor(window.innerWidth * 0.6), 960);
+            var h = Math.floor(w * window.innerHeight / window.innerWidth);
+            canvas.width = w;
+            canvas.height = h;
+            gl.viewport(0, 0, w, h);
+        }
+        ajustar();
+        window.addEventListener("resize", ajustar);
+
+        function dibujar(ms) {
+            gl.uniform2f(uRes, canvas.width, canvas.height);
+            gl.uniform1f(uTime, ms / 1000);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            requestAnimationFrame(dibujar);
+        }
+        requestAnimationFrame(dibujar);
+    })();
+    </script>
+</body>
+</html>
