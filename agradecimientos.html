@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agradecimientos - Receta de Canelones</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: "Times New Roman", Times, Georgia, serif;
+            color: #fff8f0;
+            /* Cambia url(...) por url("atardecer.jpg") cuando pongas tu imagen en la carpeta */
+            background-color: #1b2248;
+            background-image:
+                linear-gradient(
+                    to bottom,
+                    rgba(18, 24, 58, 0.45),
+                    rgba(255, 138, 76, 0.25) 65%,
+                    rgba(25, 18, 28, 0.55)
+                ),
+                url("TU_IMAGEN_AQUI");
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .tarjeta-agradecimientos {
+            max-width: 660px;
+            width: 100%;
+            padding: 38px 34px;
+            border-radius: 18px;
+            background: rgba(16, 20, 44, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 224, 190, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            text-align: center;
+        }
+
+        .subtitulo-cielo {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #ffd09b;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: clamp(2.1rem, 5vw, 3.1rem);
+            font-weight: normal;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        p {
+            margin: 0 auto 16px;
+            max-width: 54ch;
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: #fff3e6;
+        }
+
+        .firma {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 224, 190, 0.25);
+            font-style: italic;
+            color: #ffe2be;
+        }
+
+        .acciones {
+            margin-top: 26px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-enlace {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            color: #ffffff;
+            background: rgba(255, 146, 82, 0.32);
+            border: 1px solid rgba(255, 214, 170, 0.6);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-enlace:hover,
+        .btn-enlace:focus {
+            background: rgba(255, 146, 82, 0.55);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <main class="tarjeta-agradecimientos">
+        <p class="subtitulo-cielo">Después del agujero negro</p>
+        <h1>Agradecimientos</h1>
+        <p>
+            Gracias por recorrer esta receta galáctica de canelones, probar el checklist
+            y animarte a viajar hasta el final. Que cada plato compartido traiga buenos momentos.
+        </p>
+        <p>
+            Un agradecimiento especial a quienes acompañan este proyecto web y hacen posible
+            seguir experimentando con código, diseño y cocina.
+        </p>
+        <p>
+            Gracias al profe amarilla por enseñarme todo esto, me encantan sus clases y lo que me enseño lo voy a Llevár
+            conmigo de ahora en adelante.
+        </p>
+        <p>Agradesco a mi familia tambien que me apoyo en cada proyecto y pagina que mostre por mas que estuvieran algo feas.</p>
+        <div class="firma">
+            Con cariño — S.A  Recetas galacticas ;) (Buenos Aires)
+        </div>
+        <nav class="acciones" aria-label="Volver a la página">
+            <a class="btn-enlace" href="The end of all.html">Volver a la receta</a>
+            <a class="btn-enlace" href="contactos_espaciales2.html">Ir a contactos</a>
+        </nav>
+    </main>
+</body>
+</html>
